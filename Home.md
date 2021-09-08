@@ -2,7 +2,7 @@
 - Space Invaders type game, where you will have to dodge or shoot incoming enemies. You will also have the option to shoot them. 3 levels to choose from, which will affect the speed of enemy movement and number. Enemies will start from different positions with different speeds.
 
 **How do you win/lose**
-- You have 3 lives. Each time an enemy touches you, you lose a life. You will get points for the time you stay alive (1 point per second) and also the enemies you destroy (3 points per enemy). You can't 'win' but you can get a high score.
+- You have 3 lives. Each time an enemy touches you, you lose a life and lose 4 points. You will get points for the time you stay alive (1 point per second) and also the enemies you destroy (3 points per enemy). You can't 'win' but you can get a high score.
 
 **What keys are used to play**
 - left arrow key to move left
@@ -23,7 +23,8 @@
 
 - var enemyXpos = num
 - var enemyYpos = num
-- const ENEMY_SIZE = num
+- const ENEMY_WIDTH = num
+- const ENEMY_HEIGHT = num
 - var enemyXspeed = num
 - var enemyYspeed = num
 
@@ -36,6 +37,31 @@
 - const RIGHT_KEY = 39;
 - const UP_KEY = 38;
 - const DOWN_KEY = 40;
+
+- var player = new Image();
+- var enemyImg = new Image();
+
+- var highSpeed = num;
+- var lowSpeed = num;
+
+- var hit = false;
+
+- var enemies = [];
+- var bullets = [];
+
+- var makingEnemies = true;
+- var makingBullets = true;
+- var totalBullets = num;
+- var totalEnemies = num;
+- var bulletCount = num;
+
+- var lives = num;
+- var seconds = num;
+
+- var enemy = {enemyXpos: enemyXpos, enemyYpos: enemyYpos, enemyXspeed: enemyXspeed, enemyYspeed: enemyYspeed, 
+ENEMY_WIDTH: ENEMY_WIDTH, ENEMY_HEIGHT: ENEMY_HEIGHT}
+- var bullet = {bulletXpos: bulletXpos, bulletYpos: bulletYpos, bulletYspeed: bulletYspeed, BULLET_SIZE:BULLET_SIZE}
+
 
 **Events**
 
@@ -62,7 +88,7 @@ keyPressed
 * //if evt.keyCode == LEFT_KEY (which basically means if left key is pressed), make leftKeyPress = true
 * //if evt.keyCode == RIGHT_KEY(which basically means if right key is pressed), make rightKeyPress = true
 * //if evt.keyCode == UP_KEY (which basically means if up key is pressed), make upKeyPress = true
-* //if evt.keyCode == DOWN_KEY (which basically means if down key is pressed), make downKeyPress = true
+* //if evt.keyCode == DOWN_KEY (which basically means if down key is pressed), make downKeyPress = true and carry out makeBullet()
 
 keyReleased
 * //if evt.keyCode == LEFT_KEY (which basically means if left key is pressed), make leftKeyPress = false
@@ -75,3 +101,46 @@ playerMove
 * //if rightKeyPress == true and player X position < canvas.width - player size (to stop the player from going out of the edge of the background), increase player X position by player X speed
 * //if upKeyPress == true and player Y position > 0 (to stop the player from going out of the edge of the background), reduce player Y position by player Y speed
 * //if downKeyPress == true and player Y position < canvas.height - player size (to stop the player from going out of the edge of the background), increase player Y position by player Y speed
+
+setInterval
+if lives > 0, then increase seconds by 1 every 1000 milliseconds
+
+makeEnemies
+change enemyPos to a random number between 1 and 5
+change enemyYpos to enemyPos multiplied by canvas.width/5
+change ENEMY_WIDTH to 25
+change ENEMY_HEIGHT to 65
+change enemyYpos to 0 - ENEMY_HEIGHT
+change enemyXspeed to a random number between 4 and 8
+change enemyYspeed to a random number between lowSpeed and highSpeed
+enemy object properties are enemyXpos, enemyYpos, enemyXspeed, enemyYspeed, ENEMY_WIDTH, ENEMY_HEIGHT
+push enemy object into enemies array
+
+makeBullet
+change BULLET_SIZE to 5
+change bulltXpos to playerXpos + (PLAYER_SIZE/2) - BULLET_SIZE/2
+change bulletYpos to playerYpos
+change bulletYspeed to 20
+bullet object properties are bulletXpos, bulletYpos, bulletYspeed, BULLET_SIZE
+push bullet object into bullets array
+
+drawBullet
+for each bullet object in bullets array
+draw a rectangle that has a X position of bulletXpos, Y position of bulletYpos, a width and height of BULLET_SIZE and white colour
+
+drawEnemy
+for each enemy object in enemies array
+draw an image with a source of enemyImg, a X position of enemyXpos, Y position of enemyYpos, a width of BULLET_WIDTH and a height of BULLET_HEIGHT
+
+enemyMove
+for each enemy object in enemies array
+if enemyYpos is greater than canvas.height
+> change enemyYpos to 0 - ENEMY_HEIGHT
+> change enemyXpos to a random number between canvas.width and ENEMY_WIDTH
+> change enemyYspeed to a random number between highSpeed and lowSpeed
+if player and enemy are overlapping (playerYpos <= enemy.enemyYpos + enemy.ENEMY_HEIGHT && playerYpos + PLAYER_SIZE >= enemy.enemyYpos && playerXpos <= enemy.enemyXpos + enemy.ENEMY_WIDTH && playerXpos + PLAYER_SIZE >= enemy.enemyXpos)
+
+
+bulletMove
+
+
