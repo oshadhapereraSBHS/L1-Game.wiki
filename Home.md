@@ -103,60 +103,60 @@ playerMove
 * //if downKeyPress == true and player Y position < canvas.height - player size (to stop the player from going out of the edge of the background), increase player Y position by player Y speed
 
 setInterval
-if lives > 0, then increase seconds by 1 every 1000 milliseconds
+* //if lives > 0, then increase seconds by 1 every 1000 milliseconds (this will act as the score and increase by 1 every seconds)
 
 makeEnemies
-change enemyPos to a random number between 1 and 5
-change enemyYpos to enemyPos multiplied by canvas.width/5
-change ENEMY_WIDTH to 25
-change ENEMY_HEIGHT to 65
-change enemyYpos to 0 - ENEMY_HEIGHT
-change enemyXspeed to a random number between 4 and 8
-change enemyYspeed to a random number between lowSpeed and highSpeed
-enemy object properties are enemyXpos, enemyYpos, enemyXspeed, enemyYspeed, ENEMY_WIDTH, ENEMY_HEIGHT
-push enemy object into enemies array
+* //change enemyPos to a random number between 1 and 5 (so enemies come from mainly 5 parts of the canvas)
+* //change enemyYpos to enemyPos multiplied by canvas.width/5 (randmoise x position)
+* //change ENEMY_WIDTH to 25
+* //change ENEMY_HEIGHT to 65
+* //change enemyYpos to 0 - ENEMY_HEIGHT
+* //change enemyXspeed to a random number between 4 and 8
+* //change enemyYspeed to a random number between lowSpeed and highSpeed
+* //enemy object properties are enemyXpos, enemyYpos, enemyXspeed, enemyYspeed, ENEMY_WIDTH, ENEMY_HEIGHT
+* //push enemy object into enemies array
 
 makeBullet
-change BULLET_SIZE to 5
-change bulltXpos to playerXpos + (PLAYER_SIZE/2) - BULLET_SIZE/2
-change bulletYpos to playerYpos
-change bulletYspeed to 20
-bullet object properties are bulletXpos, bulletYpos, bulletYspeed, BULLET_SIZE
-push bullet object into bullets array
+* //change BULLET_SIZE to 5
+* //change bulltXpos to playerXpos + (PLAYER_SIZE/2) - BULLET_SIZE/2
+* //change bulletYpos to playerYpos
+* //change bulletYspeed to 20
+* //bullet object properties are bulletXpos, bulletYpos, bulletYspeed, BULLET_SIZE
+* //push bullet object into bullets array
 
 drawBullet
-for each bullet object in bullets array
-draw a rectangle that has a X position of bulletXpos, Y position of bulletYpos, a width and height of BULLET_SIZE and white colour
+* //for each bullet object in bullets array
+* //draw a rectangle that has a X position of bulletXpos, Y position of bulletYpos, a width and height of BULLET_SIZE and white colour
 
 drawEnemy
-for each enemy object in enemies array
-draw an image with a source of enemyImg, a X position of enemyXpos, Y position of enemyYpos, a width of BULLET_WIDTH and a height of BULLET_HEIGHT
+* //for each enemy object in enemies array
+* //draw an image with a source of enemyImg, a X position of enemyXpos, Y position of enemyYpos, a width of BULLET_WIDTH and a height of BULLET_HEIGHT
 
 enemyMove
-for each enemy object in enemies array
-if enemyYpos is greater than canvas.height
-change enemyYpos to 0 - ENEMY_HEIGHT
-change enemyXpos to a random number between canvas.width and ENEMY_WIDTH
-change enemyYspeed to a random number between highSpeed and lowSpeed
-if player and enemy are overlapping (playerYpos <= enemy.enemyYpos + enemy.ENEMY_HEIGHT && playerYpos + PLAYER_SIZE >= enemy.enemyYpos && playerXpos <= enemy.enemyXpos + enemy.ENEMY_WIDTH && playerXpos + PLAYER_SIZE >= enemy.enemyXpos)
-change enemyYpos to 0 - ENEMY_HEIGHT
-change enemyXpos to a random number between ENEMY_WIDTH and canvas.width
-change enemyYspeed to a random number between highSpeed and lowSpeed
-if lives is greater than 0
-reduce lives by 1
-reduce score by 4
+* //for each enemy object in enemies array
+* //if enemyYpos is greater than canvas.height (if out of the canvas)
+* //change enemyYpos to 0 - ENEMY_HEIGHT
+* //change enemyXpos to a random number between canvas.width and ENEMY_WIDTH
+* //change enemyYspeed to a random number between highSpeed and lowSpeed
+* //if player and enemy are overlapping (playerYpos <= enemy.enemyYpos + enemy.ENEMY_HEIGHT && playerYpos + PLAYER_SIZE >= enemy.enemyYpos && playerXpos <= enemy.enemyXpos + enemy.ENEMY_WIDTH && playerXpos + PLAYER_SIZE >= enemy.enemyXpos)
+* //change enemyYpos to 0 - ENEMY_HEIGHT
+* //change enemyXpos to a random number between ENEMY_WIDTH and canvas.width
+* //change enemyYspeed to a random number between highSpeed and lowSpeed
+* //if lives is greater than 0
+* //reduce lives by 1
+* //reduce score by 4
 
 bulletMove
-for each bullet object in bullets array
-reduce bulletYpos by bulletYspeed
-if bulletYpos is less than 0
-delete the bullet
-if a bullet is overlapping an enemy (bullet.bulletYpos < enemy.enemyYpos + enemy.ENEMY_HEIGHT && bullet.bulletYpos + bullet.BULLET_SIZE < enemy.enemyYpos && bullet.bulletXpos < enemy.enemyXpos + enemy.ENEMY_WIDTH && bullet.bulletXpos + bullet.BULLET_SIZE > enemy.enemyXpos)
-change enemyYpos to 0 - ENEMY_HEIGHT
-change enemyXpos to a random number between ENEMY_WIDTH and canvas.width
-change enemyYspeed to a random number between highSpeed and lowSpeed
-delete that bullet
-remove enemy objects that are undefined
-remove bullet objects that are undefined
+* //for each bullet object in bullets array
+* //reduce bulletYpos by bulletYspeed
+* //if bulletYpos is less than 0 (if out of the canvas)
+* //delete the bullet
+* //if a bullet is overlapping an enemy (bullet.bulletYpos < enemy.enemyYpos + enemy.ENEMY_HEIGHT && bullet.bulletYpos + bullet.BULLET_SIZE < enemy.enemyYpos && bullet.bulletXpos < enemy.enemyXpos + enemy.ENEMY_WIDTH && bullet.bulletXpos + bullet.BULLET_SIZE > enemy.enemyXpos)
+* //change enemyYpos to 0 - ENEMY_HEIGHT
+* //change enemyXpos to a random number between ENEMY_WIDTH and canvas.width
+* //change enemyYspeed to a random number between highSpeed and lowSpeed
+* //delete that bullet
+* //remove enemy objects that are undefined (remove 'disappeared' enemies)
+* //remove bullet objects that are undefined (remove 'disappeared' bullets)
 
 
