@@ -28,6 +28,13 @@
 - var enemyXspeed = num
 - var enemyYspeed = num
 
+- var cometXpos = num
+- var cometYpos = num
+- const COMET_WIDTH = num
+- const COMET_HEIGHT = num
+- var cometXspeed = num
+- var cometYspeed = num
+
 - var leftKeyPress = false;
 - var rightKeyPress = false;
 - var upKeyPress = false;
@@ -40,6 +47,7 @@
 
 - var player = new Image();
 - var enemyImg = new Image();
+- var cometImg = new Image();
 
 - var highSpeed = num;
 - var lowSpeed = num;
@@ -48,11 +56,14 @@
 
 - var enemies = [];
 - var bullets = [];
+- var comets = [];
 
 - var makingEnemies = true;
 - var makingBullets = true;
+- var makingComets = true;
 - var totalBullets = num;
 - var totalEnemies = num;
+- var totalComets = num;
 - var bulletCount = num;
 
 - var lives = num;
@@ -61,6 +72,7 @@
 - var enemy = {enemyXpos: enemyXpos, enemyYpos: enemyYpos, enemyXspeed: enemyXspeed, enemyYspeed: enemyYspeed, 
 ENEMY_WIDTH: ENEMY_WIDTH, ENEMY_HEIGHT: ENEMY_HEIGHT}
 - var bullet = {bulletXpos: bulletXpos, bulletYpos: bulletYpos, bulletYspeed: bulletYspeed, BULLET_SIZE:BULLET_SIZE}
+- var comet = {cometXpos: cometXpos, cometYpos: cometYpos, cometYspeed: cometYspeed, COMET_WIDTH: COMET_WIDTH, COMET_HEIGHT: COMET_HEIGHT}
 
 
 **Events**
@@ -108,6 +120,17 @@ setInterval
 makeEnemies
 * //change enemyPos to a random number between 1 and 5 (so enemies come from mainly 5 parts of the canvas)
 * //change enemyYpos to enemyPos multiplied by canvas.width/5 (randmoise x position)
+* //change ENEMY_WIDTH to 25
+* //change ENEMY_HEIGHT to 65
+* //change enemyYpos to 0 - ENEMY_HEIGHT
+* //change enemyXspeed to a random number between 4 and 8
+* //change enemyYspeed to a random number between lowSpeed and highSpeed
+* //enemy object properties are enemyXpos, enemyYpos, enemyXspeed, enemyYspeed, ENEMY_WIDTH, ENEMY_HEIGHT
+* //push enemy object into enemies array
+
+makeComets
+* //change cometPos to a random number between 1 and 5 (so comets come from mainly 5 parts of the canvas)
+* //change cometYpos to cometPos multiplied by canvas.width/4 (randmoise x position)
 * //change ENEMY_WIDTH to 25
 * //change ENEMY_HEIGHT to 65
 * //change enemyYpos to 0 - ENEMY_HEIGHT
