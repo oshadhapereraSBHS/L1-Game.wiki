@@ -1,8 +1,8 @@
 **What is the game**
-- Space Invaders type game, where you will have to dodge or shoot incoming enemies. You will also have the option to shoot them. 3 levels to choose from, which will affect the speed of enemy movement and number. Enemies will start from different positions with different speeds. The number of bullets you get will depend on the level you choose (40 for level 1, 35 for level 2, 30 for level 1). 
+- Space Invaders type game, where you will have to dodge or shoot incoming enemies. You will also have the option to shoot them. 3 levels to choose from, which will affect the speed of enemy movement and number of enemies. Enemies will start from different positions with different speeds. The number of bullets you get will depend on the level you choose (40 for level 1, 35 for level 2, 30 for level 1). Your aim is to shoot and avoid as many enemies as you can, collect as many comets as you can, and remain alive (you have 3 lives) for as much time as possible. 
 
 **How do you win/lose**
-- You have 3 lives. Each time an enemy touches you, you lose a life and lose 4 points. You will get points for the time you stay alive (1 point per second) and also the enemies you destroy (3 points per enemy). You can't 'win' but you can get a high score. For every blue comet you touch, you will get 5 bullets and an extra 2 added to your score.
+- You have 3 lives. Each time an enemy touches you, you lose a life and lose 4 points. You will get points for the time you stay alive (1 point per second) and also the enemies you destroy (3 points per enemy). For every blue comet you touch, you will get 5 bullets and an extra 2 added to your score. You can't 'win' but you can get a high score. 
 
 **What keys are used to play**
 - left arrow key to move left
@@ -14,6 +14,9 @@
 **What vars, constants and functions are needed**
 
 **Variables and Constants**
+
+- var canvas
+- var canvasContext
 
 - var playerXpos = num
 - var playerYpos = num
@@ -61,13 +64,17 @@
 - var makingEnemies = true;
 - var makingBullets = true;
 - var makingComets = true;
+
 - var totalBullets = num;
 - var totalEnemies = num;
 - var totalComets = num;
+
 - var bulletCount = num;
+- var remainingBullets = num;
 
 - var lives = num;
 - var seconds = num;
+- var lifeCount = num;
 
 - var enemy = {enemyXpos: enemyXpos, enemyYpos: enemyYpos, enemyXspeed: enemyXspeed, enemyYspeed: enemyYspeed, 
 ENEMY_WIDTH: ENEMY_WIDTH, ENEMY_HEIGHT: ENEMY_HEIGHT}
@@ -84,6 +91,17 @@ keyReleased
 //runs keyReleased function
 
 **Functions**
+
+window.onload = function
+- set var canvas to the game canvas
+- sets var canvasContext to 2d. This allows to draw objects/letters on the canvas.
+- event listeners for pressing and releasing directional keys
+- run mainloop 60 times per second
+- asks username
+- asks username again if user didn't enter username
+- asks level
+- asks level again if user didn't enter a valid level
+- alert game instructions
 
 colorRect
 * //draws rectangle to get x position, y position, width, height and colour
@@ -131,13 +149,13 @@ makeEnemies
 makeComets
 * //change cometPos to a random number between 1 and 5 (so comets come from mainly 5 parts of the canvas)
 * //change cometYpos to cometPos multiplied by canvas.width/4 (randmoise x position)
-* //change ENEMY_WIDTH to 25
-* //change ENEMY_HEIGHT to 65
-* //change enemyYpos to 0 - ENEMY_HEIGHT
-* //change enemyXspeed to a random number between 4 and 8
-* //change enemyYspeed to a random number between lowSpeed and highSpeed
-* //enemy object properties are enemyXpos, enemyYpos, enemyXspeed, enemyYspeed, ENEMY_WIDTH, ENEMY_HEIGHT
-* //push enemy object into enemies array
+* //change COMET_WIDTH to 25
+* //change COMET_HEIGHT to 65
+* //change cometYpos to 0 - COMET_HEIGHT
+* //change cometXspeed to a random number between 4 and 8
+* //change cometYspeed to a random number between lowSpeed and highSpeed
+* //enemy object properties are cometXpos, cometYpos, cometXspeed, cometYspeed, COMET_WIDTH, COMET_HEIGHT
+* //push comet object into comets array
 
 makeBullet
 * //change BULLET_SIZE to 5
@@ -146,6 +164,10 @@ makeBullet
 * //change bulletYspeed to 20
 * //bullet object properties are bulletXpos, bulletYpos, bulletYspeed, BULLET_SIZE
 * //push bullet object into bullets array
+
+bulletsRemaining
+* //if bulletCount <= totalBullets, make remainingBullets = totalBullets - bulletCount. If not, make remainingBullets = 0;
+* //basically, this function calculates how many bullets are remaining
 
 drawBullet
 * //for each bullet object in bullets array
