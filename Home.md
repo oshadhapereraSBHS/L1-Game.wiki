@@ -4,6 +4,8 @@
 **How do you win/lose**
 - You have 3 lives. Each time an enemy touches you, you lose a life and lose 4 points. You will get points for the time you stay alive (1 point per second) and also the enemies you destroy (3 points per enemy). For every blue comet you touch, you will get 5 bullets and an extra 2 added to your score. You can't 'win' but you can get a high score. 
 
+(Changes made: decided to change number of enemies based on level. Decided to add new object 'comet' which the player can collect to increase the score and increase available bullets)
+
 **What keys are used to play**
 - left arrow key to move left
 - right arrow key to move right
@@ -18,12 +20,14 @@
 - var canvas
 - var canvasContext
 
+player vars
 - var playerXpos = num
 - var playerYpos = num
 - const PLAYER_SIZE = num
 - var playerXspeed = num
 - var playerYspeed = num
 
+enemy vars
 - var enemyXpos = num
 - var enemyYpos = num
 - const ENEMY_WIDTH = num
@@ -31,6 +35,7 @@
 - var enemyXspeed = num
 - var enemyYspeed = num
 
+comet vars
 - var cometXpos = num
 - var cometYpos = num
 - const COMET_WIDTH = num
@@ -38,25 +43,30 @@
 - var cometXspeed = num
 - var cometYspeed = num
 
+key presses
 - var leftKeyPress = false;
 - var rightKeyPress = false;
 - var upKeyPress = false;
 - var downKeyPress = false;
-        
+
+key codes
 - const LEFT_KEY = 37;
 - const RIGHT_KEY = 39;
 - const UP_KEY = 38;
 - const DOWN_KEY = 40;
 
+images
 - var player = new Image();
 - var enemyImg = new Image();
 - var cometImg = new Image();
 
+speeds
 - var highSpeed = num;
 - var lowSpeed = num;
 
 - var hit = false;
 
+arrays
 - var enemies = [];
 - var bullets = [];
 - var comets = [];
@@ -65,17 +75,23 @@
 - var makingBullets = true;
 - var makingComets = true;
 
+totals
 - var totalBullets = num;
 - var totalEnemies = num;
 - var totalComets = num;
 
+counting bullets
 - var bulletCount = num;
 - var remainingBullets = num;
 
+lives/scores
 - var lives = num;
 - var seconds = num;
 - var lifeCount = num;
 
+- var gameStart = false;
+
+objects in arrays
 - var enemy = {enemyXpos: enemyXpos, enemyYpos: enemyYpos, enemyXspeed: enemyXspeed, enemyYspeed: enemyYspeed, 
 ENEMY_WIDTH: ENEMY_WIDTH, ENEMY_HEIGHT: ENEMY_HEIGHT}
 - var bullet = {bulletXpos: bulletXpos, bulletYpos: bulletYpos, bulletYspeed: bulletYspeed, BULLET_SIZE:BULLET_SIZE}
@@ -97,11 +113,14 @@ window.onload = function
 - sets var canvasContext to 2d. This allows to draw objects/letters on the canvas.
 - event listeners for pressing and releasing directional keys
 - run mainloop 60 times per second
-- asks username
-- asks username again if user didn't enter username
-- asks level
-- asks level again if user didn't enter a valid level
+- asks username until user enters one
+- asks level until user enters valid one
 - alert game instructions
+- make gameStart = true
+- if level == easy, give player 40 bullets
+- if level == medium, give player 35 bullets and have 8 enemies on the screen at a time
+- if level == hard, give player 30 bullets and have 5 enemies on the screen at a time with a random speed between 6 and 14
+
 
 colorRect
 * //draws rectangle to get x position, y position, width, height and colour
@@ -109,33 +128,42 @@ colorRect
 drawImg
 * //gets image by stating source, x position, y position, width and height
 
-mainloop
-* //runs 50 times per second and basically runs the game
-* //if gameRun == true, then run all functions inside it
-* //if gameRun == false, then show username and endgame score 
+start
+- if lives is smaller than 1, make gameStart = false
 
-keyPressed
+mainloop
+* //runs 60 times per second and basically runs the game
+- draw canvas
+* //if gameRun == true,
+- draw player, enemies, bullets, comets
+- show score, bullets and lives
+- make enemies, bullets and comets by looping through the respective array
+- move player, bullet, enemy and comet
+* //if gameRun == false, then show endgame score and reloads page
+
+keyPressed (registers which key is pressed)
 * //if evt.keyCode == LEFT_KEY (which basically means if left key is pressed), make leftKeyPress = true
 * //if evt.keyCode == RIGHT_KEY(which basically means if right key is pressed), make rightKeyPress = true
 * //if evt.keyCode == UP_KEY (which basically means if up key is pressed), make upKeyPress = true
-* //if evt.keyCode == DOWN_KEY (which basically means if down key is pressed), make downKeyPress = true and carry out makeBullet()
+* //if evt.keyCode == DOWN_KEY (which basically means if down key is pressed), make downKeyPress = true and carry out makeBullet() and increase bulletCount by 1
 
-keyReleased
+keyReleased (registers which key is released)
 * //if evt.keyCode == LEFT_KEY (which basically means if left key is pressed), make leftKeyPress = false
 * //if evt.keyCode == RIGHT_KEY(which basically means if right key is pressed), make rightKeyPress = false
 * //if evt.keyCode == UP_KEY (which basically means if up key is pressed), make upKeyPress = false
 * //if evt.keyCode == DOWN_KEY (which basically means if down key is pressed), make downKeyPress = false
 
-playerMove
+playerMove (basically moves the player according to the directional keys and not letting the player out of the screen)
 * //if leftKeyPress == true and player X position > 0 (to stop the player from going out of the edge of the background), reduce player X position by player X speed
 * //if rightKeyPress == true and player X position < canvas.width - player size (to stop the player from going out of the edge of the background), increase player X position by player X speed
 * //if upKeyPress == true and player Y position > 0 (to stop the player from going out of the edge of the background), reduce player Y position by player Y speed
 * //if downKeyPress == true and player Y position < canvas.height - player size (to stop the player from going out of the edge of the background), increase player Y position by player Y speed
 
-setInterval
+setInterval 
+* //keeps score
 * //if lives > 0, then increase seconds by 1 every 1000 milliseconds (this will act as the score and increase by 1 every seconds)
 
-makeEnemies
+makeEnemies (recalculates enemy properties and pushes it into array as an object)
 * //change enemyPos to a random number between 1 and 5 (so enemies come from mainly 5 parts of the canvas)
 * //change enemyYpos to enemyPos multiplied by canvas.width/5 (randmoise x position)
 * //change ENEMY_WIDTH to 25
@@ -146,7 +174,7 @@ makeEnemies
 * //enemy object properties are enemyXpos, enemyYpos, enemyXspeed, enemyYspeed, ENEMY_WIDTH, ENEMY_HEIGHT
 * //push enemy object into enemies array
 
-makeComets
+makeComets (recalculates comet properties and pushes it into array as an object)
 * //change cometPos to a random number between 1 and 5 (so comets come from mainly 5 parts of the canvas)
 * //change cometYpos to cometPos multiplied by canvas.width/4 (randmoise x position)
 * //change COMET_WIDTH to 25
@@ -157,7 +185,7 @@ makeComets
 * //enemy object properties are cometXpos, cometYpos, cometXspeed, cometYspeed, COMET_WIDTH, COMET_HEIGHT
 * //push comet object into comets array
 
-makeBullet
+makeBullet (recalculates bullet properties and pushes it into array as an object)
 * //change BULLET_SIZE to 5
 * //change bulltXpos to playerXpos + (PLAYER_SIZE/2) - BULLET_SIZE/2
 * //change bulletYpos to playerYpos
@@ -177,31 +205,29 @@ drawEnemy
 * //for each enemy object in enemies array
 * //draw an image with a source of enemyImg, a X position of enemyXpos, Y position of enemyYpos, a width of BULLET_WIDTH and a height of BULLET_HEIGHT
 
+drawEnemy
+* //for each comet object in comets array
+* //draw an image with a source of cometImg, a X position of cometXpos, Y position of cometYpos, a width of COMET_WIDTH and a height of COMET_HEIGHT
+
 enemyMove
 * //for each enemy object in enemies array
-* //if enemyYpos is greater than canvas.height (if out of the canvas)
-* //change enemyYpos to 0 - ENEMY_HEIGHT
-* //change enemyXpos to a random number between canvas.width and ENEMY_WIDTH
-* //change enemyYspeed to a random number between highSpeed and lowSpeed
-* //if player and enemy are overlapping (playerYpos <= enemy.enemyYpos + enemy.ENEMY_HEIGHT && playerYpos + PLAYER_SIZE >= enemy.enemyYpos && playerXpos <= enemy.enemyXpos + enemy.ENEMY_WIDTH && playerXpos + PLAYER_SIZE >= enemy.enemyXpos)
-* //change enemyYpos to 0 - ENEMY_HEIGHT
-* //change enemyXpos to a random number between ENEMY_WIDTH and canvas.width
-* //change enemyYspeed to a random number between highSpeed and lowSpeed
-* //if lives is greater than 0
-* //reduce lives by 1
-* //reduce score by 4
+* //if enemyYpos is greater than canvas.height (if out of the canvas) take enemy to top of canvas and randomise x pos and y speed
+* //if player and enemy are overlapping  take enemy to top of canvas and randomise x pos and y speed
+* //if lives is greater than 0, reduce lives by 1 and score by 4
 
 bulletMove
 * //for each bullet object in bullets array
 * //reduce bulletYpos by bulletYspeed
 * //if bulletYpos is less than 0 (if out of the canvas)
 * //delete the bullet
-* //if a bullet is overlapping an enemy (bullet.bulletYpos < enemy.enemyYpos + enemy.ENEMY_HEIGHT && bullet.bulletYpos + bullet.BULLET_SIZE < enemy.enemyYpos && bullet.bulletXpos < enemy.enemyXpos + enemy.ENEMY_WIDTH && bullet.bulletXpos + bullet.BULLET_SIZE > enemy.enemyXpos)
-* //change enemyYpos to 0 - ENEMY_HEIGHT
-* //change enemyXpos to a random number between ENEMY_WIDTH and canvas.width
-* //change enemyYspeed to a random number between highSpeed and lowSpeed
+* //if a bullet is overlapping an enemy, take enemy back to top of canvas and randomise x pos and y speed
 * //delete that bullet
-* //remove enemy objects that are undefined (remove 'disappeared' enemies)
-* //remove bullet objects that are undefined (remove 'disappeared' bullets)
+* // remove undefined enemies, bullets and comets
 
+enemyMove
+- for each comet object in comets array
+- increase cometXpos by cometXspeed and cometYspedd by cometYpos
+- if cometXpos is bigger than canvas.width or smaller than 0, mulitply x speed by -1 (bounces the comet)
+- if out of screen(y pos > canvas.height), take comet back to top of screen and randomise x pos, y speed, x speed, and increase score by 2 and bullets by 3
+- if overlapping player, take comet back to top of screen and randomise x pos, y speed, x speed
 
