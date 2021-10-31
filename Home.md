@@ -114,6 +114,7 @@ window.onload = function
 - event listeners for pressing and releasing directional keys
 - run mainloop 60 times per second
 - asks username until user enters one
+- converts level to lowercase
 - asks level until user enters valid one
 - alert game instructions
 - make gameStart = true
