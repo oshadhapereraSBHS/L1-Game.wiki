@@ -6,6 +6,8 @@
 
 (Changes made: decided to change number of enemies based on level. Decided to add new object 'comet' which the player can collect to increase the score and increase available bullets)
 
+(Trials: tried making the enemies do diagonally AND vertically but then decided that it would be too hard and might confuse the user, in addition to making the game more cluttered and reduce its aesthetics. also tried adding images for bullets - instead of rectangles - but this again increased the cluttering and complexity and made it hard to focus on the player and enemy. total enemy numbers were also decided after multiple trials to find out which would suit each level best)
+
 **What keys are used to play**
 - left arrow key to move left
 - right arrow key to move right
