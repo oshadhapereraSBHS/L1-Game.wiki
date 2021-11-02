@@ -91,6 +91,16 @@ lives/scores
 
 - var gameStart = false;
 
+var for username and lives
+- var username = ""
+- var level = ""
+        
+vars for score/life/bullet increments/decrements
+- var playerHitEnemyScore = 4;
+- var playerHitCometScore = 2;
+- var playerHitCometBullets = 3;        
+- var bulletHitEnemyScore = 3;
+
 objects in arrays
 - var enemy = {enemyXpos: enemyXpos, enemyYpos: enemyYpos, enemyXspeed: enemyXspeed, enemyYspeed: enemyYspeed, 
 ENEMY_WIDTH: ENEMY_WIDTH, ENEMY_HEIGHT: ENEMY_HEIGHT}
