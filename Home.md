@@ -66,13 +66,7 @@ speeds
 - var highSpeed = num;
 - var lowSpeed = num;
 
-- var hit = false;
-
-arrays
-- var enemies = [];
-- var bullets = [];
-- var comets = [];
-
+vars for making objects
 - var makingEnemies = true;
 - var makingBullets = true;
 - var makingComets = true;
@@ -103,7 +97,12 @@ vars for score/life/bullet increments/decrements
 - var playerHitCometBullets = 3;        
 - var bulletHitEnemyScore = 3;
 
-objects in arrays
+**arrays**
+- var enemies = [];
+- var bullets = [];
+- var comets = [];
+
+**objects in arrays**
 - var enemy = {enemyXpos: enemyXpos, enemyYpos: enemyYpos, enemyXspeed: enemyXspeed, enemyYspeed: enemyYspeed, 
 ENEMY_WIDTH: ENEMY_WIDTH, ENEMY_HEIGHT: ENEMY_HEIGHT}
 - var bullet = {bulletXpos: bulletXpos, bulletYpos: bulletYpos, bulletYspeed: bulletYspeed, BULLET_SIZE:BULLET_SIZE}
