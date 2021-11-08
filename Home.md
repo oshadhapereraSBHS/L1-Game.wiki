@@ -5,14 +5,14 @@
 - You have 3 lives. Each time an enemy touches you, you lose a life and lose 4 points. You will get points for the time you stay alive (1 point per second) and also the enemies you destroy (3 points per enemy). For every blue comet you touch, you will get 5 bullets and an extra 2 added to your score. You can't 'win' but you can get a high score. Score will be calculated using time spent alive, number of comets and enemies hit by player and number of  enemies shot by player. Ultimately, the goal should be to survive for as much as possible, avoid and shoot enemies and collect comets to get a higher score. High score will b calculated to urge players to try to beat their previous scores.
 
 **Movement**
-Player - moves left, right, up and down depending on input from directional keys
-Enemies - moves vertically downwards
-Bullets - moves vertically upwards on input from space bar
-Comets - moves diagonally downwards
+- Player - moves left, right, up and down depending on input from directional keys
+- Enemies - moves vertically downwards
+- Bullets - moves vertically upwards on input from space bar
+- Comets - moves diagonally downwards
 
 **Controls**
-Directional keys to move the player left, right, up, down
-Space bar to shoot
+- Directional keys to move the player left, right, up, down
+- Space bar to shoot
 Trialling/Making changes
 
 (Changes made: decided to change number of enemies based on level. Decided to add new object 'comet' which the player can collect to increase the score and increase available bullets)
