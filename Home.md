@@ -2,7 +2,18 @@
 - Space Invaders type game, where you will have to dodge or shoot incoming enemies and survive for as much time as possible. You will also have the option to shoot them. 3 levels to choose from, which will affect the speed of enemy movement and number of enemies. Enemies will start from different positions with different speeds. The number of bullets you get will depend on the level you choose (40 for level 1, 35 for level 2, 30 for level 1). Your aim is to shoot and avoid as many enemies as you can, collect as many comets as you can, and remain alive/survive (you have 3 lives) for as much time as possible. 
 
 **How do you win/lose**
-- You have 3 lives. Each time an enemy touches you, you lose a life and lose 4 points. You will get points for the time you stay alive (1 point per second) and also the enemies you destroy (3 points per enemy). For every blue comet you touch, you will get 5 bullets and an extra 2 added to your score. You can't 'win' but you can get a high score. 
+- You have 3 lives. Each time an enemy touches you, you lose a life and lose 4 points. You will get points for the time you stay alive (1 point per second) and also the enemies you destroy (3 points per enemy). For every blue comet you touch, you will get 5 bullets and an extra 2 added to your score. You can't 'win' but you can get a high score. Score will be calculated using time spent alive, number of comets and enemies hit by player and number of  enemies shot by player. Ultimately, the goal should be to survive for as much as possible, avoid and shoot enemies and collect comets to get a higher score. High score will b calculated to urge players to try to beat their previous scores.
+
+**Movement**
+Player - moves left, right, up and down depending on input from directional keys
+Enemies - moves vertically downwards
+Bullets - moves vertically upwards on input from space bar
+Comets - moves diagonally downwards
+
+**Controls**
+Directional keys to move the player left, right, up, down
+Space bar to shoot
+Trialling/Making changes
 
 (Changes made: decided to change number of enemies based on level. Decided to add new object 'comet' which the player can collect to increase the score and increase available bullets)
 
