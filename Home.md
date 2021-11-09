@@ -93,7 +93,7 @@ counting bullets
 
 lives/scores
 - var lives = num;
-- var seconds = num;
+- var score = num;
 - var lifeCount = num;
 
 - var gameStart = false;
@@ -184,7 +184,7 @@ playerMove (basically moves the player according to the directional keys and not
 
 setInterval 
 * //keeps score
-* //if lives > 0, then increase seconds by 1 every 1000 milliseconds (this will act as the score and increase by 1 every seconds)
+* //if lives > 0, then increase score by 1 every 1000 milliseconds (this will act as the score and increase by 1 every seconds)
 
 makeEnemies (recalculates enemy properties and pushes it into array as an object)
 * //change enemyPos to a random number between 1 and 5 (so enemies come from mainly 5 parts of the canvas)
