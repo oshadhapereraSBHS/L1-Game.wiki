@@ -1,3 +1,4 @@
+# Planning
 **What is the game**
 - Space Invaders type game, where you will have to dodge or shoot incoming enemies and survive for as much time as possible. You will also have the option to shoot them. 3 levels to choose from, which will affect the speed of enemy movement and number of enemies. Enemies will start from different positions with different speeds. The number of bullets you get will depend on the level you choose (40 for level 1, 35 for level 2, 30 for level 1). Your aim is to shoot and avoid as many enemies as you can, collect as many comets as you can, and remain alive/survive (you have 3 lives) for as much time as possible. 
 
@@ -14,11 +15,6 @@
 - Directional keys to move the player left, right, up, down
 - Space bar to shoot
 
-
-**Trialling/Making changes**
-
-Decided to change number of enemies based on level. Decided to add new object 'comet' which the player can collect to increase the score and increase available bullets. Tried making the enemies do diagonally AND vertically but then decided that it would be too hard and might confuse the user, in addition to making the game more cluttered and reduce its aesthetics. Also tried adding images for bullets - instead of rectangles - but this again increased the cluttering and complexity and made it hard to focus on the player and enemy. Total enemy numbers were also decided after multiple trials to find out which would suit each level best. Increase score by 1 every 0.5 second (this is to give better variation in scores and emphasize the importance of surviving for as much time as possible) - initially, I was planning to increase score by 1 every 1 second
-
 **What keys are used to play**
 - left arrow key to move left
 - right arrow key to move right
@@ -26,7 +22,11 @@ Decided to change number of enemies based on level. Decided to add new object 'c
 - down arrow key to move down
 - space bar to shoot
 
-**What vars, constants and functions are needed**
+# Trialling/Making changes
+
+Decided to change number of enemies based on level. Decided to add new object 'comet' which the player can collect to increase the score and increase available bullets. Tried making the enemies do diagonally AND vertically but then decided that it would be too hard and might confuse the user, in addition to making the game more cluttered and reduce its aesthetics. Also tried adding images for bullets - instead of rectangles - but this again increased the cluttering and complexity and made it hard to focus on the player and enemy. Total enemy numbers were also decided after multiple trials to find out which would suit each level best. Increase score by 1 every 0.5 second (this is to give better variation in scores and emphasize the importance of surviving for as much time as possible) - initially, I was planning to increase score by 1 every 1 second. Also added a cancel button to 'play again' so the user can choose to not play again.
+
+# Variables, constants, functions
 
 **Variables and Constants**
 
