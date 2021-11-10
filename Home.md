@@ -13,11 +13,11 @@
 **Controls**
 - Directional keys to move the player left, right, up, down
 - Space bar to shoot
-Trialling/Making changes
 
-(Changes made: decided to change number of enemies based on level. Decided to add new object 'comet' which the player can collect to increase the score and increase available bullets)
 
-(Trials: tried making the enemies do diagonally AND vertically but then decided that it would be too hard and might confuse the user, in addition to making the game more cluttered and reduce its aesthetics. also tried adding images for bullets - instead of rectangles - but this again increased the cluttering and complexity and made it hard to focus on the player and enemy. total enemy numbers were also decided after multiple trials to find out which would suit each level best)
+**Trialling/Making changes**
+
+Decided to change number of enemies based on level. Decided to add new object 'comet' which the player can collect to increase the score and increase available bullets. Tried making the enemies do diagonally AND vertically but then decided that it would be too hard and might confuse the user, in addition to making the game more cluttered and reduce its aesthetics. Also tried adding images for bullets - instead of rectangles - but this again increased the cluttering and complexity and made it hard to focus on the player and enemy. Total enemy numbers were also decided after multiple trials to find out which would suit each level best. Increase score by 1 every 0.5 second (this is to give better variation in scores and emphasize the importance of surviving for as much time as possible) - initially, I was planning to increase score by 1 every 1 second
 
 **What keys are used to play**
 - left arrow key to move left
